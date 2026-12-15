@@ -1,0 +1,36 @@
+# Intended network state for a two-host example fleet.
+hosts:
+  db01:
+    interfaces:
+      eth0:
+        state: up
+        mtu: 1500
+        addresses: [10.0.0.3/24]
+      lo:
+        state: unknown
+        mtu: 65536
+        addresses: [127.0.0.1/8, "::1/128"]
+    routes:
+      - destination: 0.0.0.0/0
+        gateway: 10.0.0.1
+      - destination: 10.0.0.0/24
+      - destination: 10.20.0.0/16
+        gateway: 10.0.0.254
+    dns: [10.0.0.1, 1.1.1.1]
+  web01:
+    interfaces:
+      eth0:
+        state: up
+        mtu: 1500
+        addresses: [10.0.0.2/24]
+      lo:
+        state: unknown
+        mtu: 65536
+        addresses: [127.0.0.1/8, "::1/128"]
+    routes:
+      - destination: 0.0.0.0/0
+        gateway: 10.0.0.1
+      - destination: 10.0.0.0/24
+      - destination: 10.20.0.0/16
+        gateway: 10.0.0.254
+    dns: [10.0.0.1, 1.1.1.1]

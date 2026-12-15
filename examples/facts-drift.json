@@ -1,0 +1,56 @@
+{
+  "hosts": {
+    "staging01": {
+      "interfaces": [
+        {
+          "name": "eth0",
+          "state": "up",
+          "mtu": 1500,
+          "addresses": [
+            "10.0.0.9/24"
+          ]
+        }
+      ],
+      "routes": [],
+      "dns": []
+    },
+    "web01": {
+      "interfaces": [
+        {
+          "name": "eth0",
+          "state": "down",
+          "mtu": 9000,
+          "addresses": [
+            "10.0.0.50/24"
+          ]
+        },
+        {
+          "name": "eth1",
+          "state": "up",
+          "mtu": 1500,
+          "addresses": [
+            "192.168.50.5/24"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "gateway": "10.0.0.254"
+        },
+        {
+          "destination": "10.0.0.0/24",
+          "gateway": null
+        },
+        {
+          "destination": "192.168.1.0/24",
+          "gateway": "10.0.0.1"
+        }
+      ],
+      "dns": [
+        "10.0.0.1",
+        "8.8.8.8"
+      ]
+    }
+  }
+}
