@@ -1,5 +1,7 @@
 # netdiff
 
+[![CI](https://github.com/davidpluharik-wq/netdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpluharik-wq/netdiff/actions/workflows/ci.yml)
+
 Declarative network state diff: describe the network you intend in a small YAML file,
 capture what a host actually has as facts JSON, and get a deterministic list of drift
 findings with stable codes. Python 3.9+, zero runtime dependencies (standard library only).
