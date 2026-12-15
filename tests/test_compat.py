@@ -31,7 +31,10 @@ POST_39_MODULES = {"tomllib"}
 
 
 def modules():
-    return sorted(path for path in PACKAGE.glob("*.py"))
+    paths = set(PACKAGE.glob("*.py"))
+    paths.update((PACKAGE.parent / "tools").glob("*.py"))
+    paths.update((PACKAGE.parent / "scripts").glob("*.py"))
+    return sorted(paths)
 
 
 class SyntaxTests(unittest.TestCase):
@@ -50,6 +53,16 @@ class SyntaxTests(unittest.TestCase):
                         "{} uses {!r} at line {}, which does not exist in Python 3.9".format(
                             path.name, node.attr, node.lineno
                         )
+                    )
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr in ("read_text", "write_text")
+                    and any(keyword.arg == "newline" for keyword in node.keywords)
+                ):
+                    self.fail(
+                        "{} passes newline= to {} at line {}, which Python 3.9 "
+                        "does not accept".format(path.name, node.func.attr, node.lineno)
                     )
 
     def test_no_modules_added_after_39(self):

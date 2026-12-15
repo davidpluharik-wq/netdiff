@@ -165,7 +165,9 @@ def write_files(directory: Path) -> int:
     for relative, content in sorted(files.items()):
         path = directory / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8", newline="\n")
+        # Path.write_text gained ``newline`` only in Python 3.10; write through open().
+        with path.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
     return len(files)
 
 
